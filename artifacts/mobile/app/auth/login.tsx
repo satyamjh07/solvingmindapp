@@ -2,6 +2,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -62,14 +63,11 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.header}>
-            <View
-              style={[
-                styles.logoWrap,
-                { backgroundColor: colors.primary + "22", borderColor: colors.primary + "44" },
-              ]}
-            >
-              <Text style={[styles.logo, { color: colors.primary }]}>SM</Text>
-            </View>
+            <Image
+              source={require("../../assets/images/icon.png")}
+              style={styles.logoImg}
+              resizeMode="contain"
+            />
             <Text style={[styles.title, { color: colors.foreground }]}>
               Solving Minds
             </Text>
@@ -159,15 +157,10 @@ const styles = StyleSheet.create({
   },
   content: { paddingHorizontal: 24 },
   header: { alignItems: "center", marginBottom: 40, gap: 12 },
-  logoWrap: {
-    width: 72,
-    height: 72,
-    borderRadius: 20,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
+  logoImg: {
+    width: 90,
+    height: 90,
   },
-  logo: { fontSize: 24, fontFamily: "Inter_700Bold" },
   title: { fontSize: 28, fontFamily: "Inter_700Bold" },
   subtitle: { fontSize: 14, fontFamily: "Inter_400Regular" },
   configBanner: {
