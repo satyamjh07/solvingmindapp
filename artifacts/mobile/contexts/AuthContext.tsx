@@ -13,6 +13,7 @@ export interface Profile {
   user_id: string;
   name: string;
   avatar_url?: string;
+  bio?: string;
   aura_score: number;
   exam_type: "JEE" | "NEET";
   stream?: string;
@@ -35,6 +36,7 @@ interface AuthContextType {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: any }>;
   refreshProfile: () => Promise<void>;
+  updateProfile: (updates: Partial<Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">>) => Promise<{ error: any }>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -56,6 +58,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshProfile = useCallback(async () => {
     if (user?.id) await fetchProfile(user.id);
   }, [user, fetchProfile]);
+
+  const updateProfile = useCallback(
+    async (
+      updates: Partial<Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">>
+    ) => {
+      if (!user?.id) return { error: new Error("Not authenticated") };
+      const { error } = await supabase
+        .from("profiles")
+        .update(updates)
+        .eq("user_id", user.id);
+      if (!error) {
+        setProfile((prev) => (prev ? { ...prev, ...updates } : prev));
+      }
+      return { error };
+    },
+    [user]
+  );
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -87,10 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [fetchProfile]);
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     return { error };
   };
 
@@ -134,6 +150,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signOut,
         resetPassword,
         refreshProfile,
+        updateProfile,
       }}
     >
       {children}

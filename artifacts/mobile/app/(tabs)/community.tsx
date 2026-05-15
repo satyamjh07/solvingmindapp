@@ -69,7 +69,7 @@ export default function CommunityScreen() {
 
   const handleLike = async (id: string) => {
     setPosts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, likes: p.likes + 1 } : p))
+      prev.map((p) => (p.id === id ? { ...p, likes: (p.likes ?? 0) + 1 } : p))
     );
     if (isSupabaseConfigured) {
       await supabase.rpc("increment_post_likes", { post_id: id });
