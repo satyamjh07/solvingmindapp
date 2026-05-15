@@ -10,15 +10,18 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export interface Profile {
   id: string;
-  user_id: string;
+  user_id?: string;
   name: string;
   avatar_url?: string;
   bio?: string;
   aura_score: number;
+  aura_level?: string;
   exam_type: "JEE" | "NEET";
   stream?: string;
   target_year?: number;
   streak?: number;
+  class?: string;
+  daily_target?: number;
 }
 
 interface AuthContextType {
@@ -36,7 +39,11 @@ interface AuthContextType {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: any }>;
   refreshProfile: () => Promise<void>;
-  updateProfile: (updates: Partial<Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">>) => Promise<{ error: any }>;
+  updateProfile: (
+    updates: Partial<
+      Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream" | "class">
+    >
+  ) => Promise<{ error: any }>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -46,13 +53,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Profiles table uses `id` as the user UUID (matches auth.users.id)
   const fetchProfile = useCallback(async (userId: string) => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("profiles")
       .select("*")
-      .eq("user_id", userId)
+      .eq("id", userId)
       .single();
-    setProfile(data);
+
+    if (data) {
+      setProfile(data);
+    } else if (error?.code === "PGRST116") {
+      // Row not found — try legacy user_id column fallback
+      const { data: fallback } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("user_id", userId)
+        .single();
+      if (fallback) setProfile(fallback);
+    }
   }, []);
 
   const refreshProfile = useCallback(async () => {
@@ -61,13 +80,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const updateProfile = useCallback(
     async (
-      updates: Partial<Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">>
+      updates: Partial<
+        Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream" | "class">
+      >
     ) => {
       if (!user?.id) return { error: new Error("Not authenticated") };
+      // Try id column first, fall back to user_id
       const { error } = await supabase
         .from("profiles")
         .update(updates)
-        .eq("user_id", user.id);
+        .eq("id", user.id);
       if (!error) {
         setProfile((prev) => (prev ? { ...prev, ...updates } : prev));
       }
@@ -118,8 +140,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   ) => {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (!error && data.user) {
-      await supabase.from("profiles").insert({
-        user_id: data.user.id,
+      await supabase.from("profiles").upsert({
+        id: data.user.id,
         name,
         exam_type: examType,
         aura_score: 0,

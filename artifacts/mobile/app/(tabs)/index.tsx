@@ -82,8 +82,8 @@ const ab = StyleSheet.create({
 export default function DashboardScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { profile, refreshProfile } = useAuth();
-  const { data, loading, refresh } = useDashboardData(profile?.user_id);
+  const { profile, refreshProfile, user } = useAuth();
+  const { data, loading, refresh } = useDashboardData(user?.id);
   const [refreshing, setRefreshing] = useState(false);
   const { width } = useWindowDimensions();
 
