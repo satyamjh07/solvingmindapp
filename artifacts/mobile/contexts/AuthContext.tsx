@@ -17,10 +17,10 @@ export interface Profile {
   aura_score: number;
   aura_level?: string;
   exam_type: "JEE" | "NEET";
+  /** "CLASS 11" | "CLASS 12" | "DROPPER" — stored in `stream` column */
   stream?: string;
-  target_year?: number;
+  target_year?: string;
   streak?: number;
-  class?: string;
   daily_target?: number;
 }
 
@@ -41,7 +41,7 @@ interface AuthContextType {
   refreshProfile: () => Promise<void>;
   updateProfile: (
     updates: Partial<
-      Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream" | "class">
+      Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">
     >
   ) => Promise<{ error: any }>;
 }
@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const updateProfile = useCallback(
     async (
       updates: Partial<
-        Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream" | "class">
+        Pick<Profile, "name" | "bio" | "target_year" | "avatar_url" | "exam_type" | "stream">
       >
     ) => {
       if (!user?.id) return { error: new Error("Not authenticated") };

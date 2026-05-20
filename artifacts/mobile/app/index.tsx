@@ -19,7 +19,7 @@ export default function Index() {
   if (!user) return <Redirect href="/auth/login" />;
 
   // Enforce onboarding for new users or incomplete profiles
-  if (!profile?.name || !profile?.class || !profile?.target_year) {
+  if (!profile?.name || !profile?.stream || !profile?.target_year) {
     return <Redirect href="/auth/onboarding" />;
   }
 

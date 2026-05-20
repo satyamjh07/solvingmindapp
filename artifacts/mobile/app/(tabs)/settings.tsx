@@ -377,7 +377,7 @@ export default function SettingsScreen() {
               </Text>
               <View style={styles.badgeRow}>
                 {profile?.exam_type && <Badge label={profile.exam_type} variant="primary" />}
-                {profile?.class && <Badge label={profile.class} variant="muted" />}
+                {profile?.stream && <Badge label={profile.stream} variant="muted" />}
                 {profile?.target_year && <Badge label={String(profile.target_year)} variant="muted" />}
               </View>
               {profile?.bio ? (
@@ -429,7 +429,7 @@ export default function SettingsScreen() {
             <PickerRow
               label="Class / Status"
               icon="layers"
-              value={profile?.class ?? ""}
+              value={profile?.stream ?? ""}
               placeholder="Select your class"
               onPress={() => setShowClassPicker(true)}
             />
@@ -509,8 +509,8 @@ export default function SettingsScreen() {
         visible={showClassPicker}
         title="Class / Status"
         options={CLASS_OPTIONS}
-        selected={profile?.class ?? ""}
-        onSelect={(v) => save("class", v)}
+        selected={profile?.stream ?? ""}
+        onSelect={(v) => save("stream", v)}
         onClose={() => setShowClassPicker(false)}
       />
       <OptionPickerSheet

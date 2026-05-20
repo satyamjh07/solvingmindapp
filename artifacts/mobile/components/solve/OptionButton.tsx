@@ -1,6 +1,7 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { MathText } from "@/components/ui/MathText";
 import { useColors } from "@/hooks/useColors";
 
 interface OptionButtonProps {
@@ -56,7 +57,9 @@ export function OptionButton({
       ]}
     >
       <Text style={[styles.label, { color: labelColor }]}>{label}</Text>
-      <Text style={[styles.text, { color: colors.foreground }]}>{text}</Text>
+      <View style={{ flex: 1 }}>
+        <MathText text={text} color={colors.foreground} fontSize={14} />
+      </View>
     </TouchableOpacity>
   );
 }
@@ -73,11 +76,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: "Inter_700Bold",
     minWidth: 20,
-  },
-  text: {
-    fontSize: 14,
-    fontFamily: "Inter_400Regular",
-    flex: 1,
-    lineHeight: 22,
+    paddingTop: 2,
   },
 });

@@ -489,17 +489,15 @@ const styles = StyleSheet.create({
 
   topicsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   topicChip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
+    flexDirection: "column",
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: 8,
     borderWidth: 1,
-    maxWidth: "48%",
+    width: "48%",
   },
-  topicName: { fontSize: 11, fontFamily: "Inter_500Medium", flex: 1 },
-  topicPct: { fontSize: 11, fontFamily: "Inter_700Bold" },
+  topicName: { fontSize: 11, fontFamily: "Inter_500Medium" },
+  topicPct: { fontSize: 12, fontFamily: "Inter_700Bold", marginTop: 2 },
 
   streakStats: { flexDirection: "row", gap: 20 },
   streakStat: { flexDirection: "row", alignItems: "center", gap: 5 },

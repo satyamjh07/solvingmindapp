@@ -99,7 +99,7 @@ export default function OnboardingScreen() {
     const { error: upsertErr } = await supabase.from("profiles").upsert({
       id: user.id,
       name: name.trim(),
-      class: classOption,
+      stream: classOption,
       target_year: targetYear,
       exam_type: examType,
       bio: bio.trim() || "A fresh mind ready to solve.",

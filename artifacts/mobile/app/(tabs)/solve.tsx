@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { OptionButton } from "@/components/solve/OptionButton";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { MathText } from "@/components/ui/MathText";
 import { useAuth } from "@/contexts/AuthContext";
 import { useColors } from "@/hooks/useColors";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -206,7 +207,11 @@ export default function SolveScreen() {
 
           {/* Question text */}
           <Card padding={16}>
-            <Text style={[styles.qContent, { color: colors.foreground }]}>{activeQ.question_text}</Text>
+            <MathText
+              text={activeQ.question_text}
+              color={colors.foreground}
+              fontSize={15}
+            />
           </Card>
 
           {/* Options for MCQ */}
