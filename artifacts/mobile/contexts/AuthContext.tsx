@@ -16,6 +16,7 @@ export interface Profile {
   bio?: string;
   aura_score: number;
   aura_level?: string;
+  role?: "admin" | "mod" | "user";
   exam_type: "JEE" | "NEET";
   /** "CLASS 11" | "CLASS 12" | "DROPPER" — stored in `stream` column */
   stream?: string;

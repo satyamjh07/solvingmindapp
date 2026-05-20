@@ -2,8 +2,10 @@ import { Feather } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Animated,
   Modal,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,6 +15,7 @@ import {
 } from "react-native";
 
 import { CommentsModal } from "@/components/community/CommentsModal";
+import { ReportModal } from "@/components/community/ReportModal";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { useAuth } from "@/contexts/AuthContext";
@@ -41,6 +44,7 @@ export interface Post {
 interface PostCardProps {
   post: Post;
   onLike?: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 function timeAgo(date: string) {
@@ -119,9 +123,15 @@ function ImageGrid({ urls }: { urls: string[] }) {
   );
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, onDelete }: PostCardProps) {
   const colors = useColors();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+
+  const isOwn = user?.id === post.user_id;
+  const isStaff = profile?.role === "admin" || profile?.role === "mod";
+  const canDelete = isOwn || isStaff;
+  const canReport = !!user?.id && !isOwn;
+
   const authorName = post.profiles?.name ?? "Anonymous";
   const initials = authorName.slice(0, 2).toUpperCase();
   const avatarUrl = post.profiles?.avatar_url;
@@ -131,11 +141,12 @@ export function PostCard({ post }: PostCardProps) {
   const [userVote, setUserVote] = useState<1 | -1 | 0>(0);
   const [commentCount, setCommentCount] = useState<number | null>(null);
   const [showComments, setShowComments] = useState(false);
+  const [showReport, setShowReport] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const upAnim = useRef(new Animated.Value(1)).current;
   const downAnim = useRef(new Animated.Value(1)).current;
 
-  // Fetch user's current vote and comment count
   useEffect(() => {
     if (!isSupabaseConfigured || !user?.id) return;
     supabase
@@ -164,14 +175,11 @@ export function PostCard({ post }: PostCardProps) {
   const handleVote = async (value: 1 | -1) => {
     if (!user?.id || !isSupabaseConfigured) return;
     const anim = value === 1 ? upAnim : downAnim;
-
     if (userVote === value) {
-      // Toggle off — remove vote
       setUserVote(0);
       setVoteScore((s) => s - value);
       await supabase.from("votes").delete().eq("post_id", post.id).eq("user_id", user.id);
     } else {
-      // New vote or switch direction
       const delta = value - userVote;
       animateBounce(anim);
       setUserVote(value);
@@ -180,6 +188,38 @@ export function PostCard({ post }: PostCardProps) {
         .from("votes")
         .upsert({ post_id: post.id, user_id: user.id, value }, { onConflict: "post_id,user_id" });
     }
+  };
+
+  const handleDelete = () => {
+    if (!isSupabaseConfigured) return;
+    if (Platform.OS === "web") {
+      (async () => {
+        setDeleting(true);
+        await supabase.from("posts").delete().eq("id", post.id);
+        setDeleting(false);
+        onDelete?.(post.id);
+      })();
+      return;
+    }
+    Alert.alert(
+      isStaff && !isOwn ? "Delete Post" : "Delete Post",
+      isStaff && !isOwn
+        ? "Remove this post as a moderator?"
+        : "Permanently delete your post?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            setDeleting(true);
+            await supabase.from("posts").delete().eq("id", post.id);
+            setDeleting(false);
+            onDelete?.(post.id);
+          },
+        },
+      ]
+    );
   };
 
   return (
@@ -202,6 +242,18 @@ export function PostCard({ post }: PostCardProps) {
             </View>
             <Text style={[styles.time, { color: colors.mutedForeground }]}>{timeAgo(post.created_at)}</Text>
           </View>
+
+          {/* Per-post action buttons in header (delete) */}
+          {canDelete && (
+            <TouchableOpacity
+              onPress={handleDelete}
+              disabled={deleting}
+              hitSlop={8}
+              style={[styles.headerAction, { backgroundColor: colors.destructive + "18" }]}
+            >
+              <Feather name="trash-2" size={13} color={colors.destructive} />
+            </TouchableOpacity>
+          )}
         </View>
 
         {post.title && (
@@ -219,20 +271,12 @@ export function PostCard({ post }: PostCardProps) {
           </ScrollView>
         )}
 
-        {/* Actions: vote + comments + share */}
+        {/* Actions: vote + comments + report */}
         <View style={[styles.footer, { borderTopColor: colors.border }]}>
           {/* Upvote */}
           <Animated.View style={{ transform: [{ scale: upAnim }] }}>
-            <TouchableOpacity
-              style={styles.voteBtn}
-              onPress={() => handleVote(1)}
-              activeOpacity={0.7}
-            >
-              <Feather
-                name="chevron-up"
-                size={18}
-                color={userVote === 1 ? colors.primary : colors.mutedForeground}
-              />
+            <TouchableOpacity style={styles.voteBtn} onPress={() => handleVote(1)} activeOpacity={0.7}>
+              <Feather name="chevron-up" size={18} color={userVote === 1 ? colors.primary : colors.mutedForeground} />
             </TouchableOpacity>
           </Animated.View>
 
@@ -245,37 +289,27 @@ export function PostCard({ post }: PostCardProps) {
 
           {/* Downvote */}
           <Animated.View style={{ transform: [{ scale: downAnim }] }}>
-            <TouchableOpacity
-              style={styles.voteBtn}
-              onPress={() => handleVote(-1)}
-              activeOpacity={0.7}
-            >
-              <Feather
-                name="chevron-down"
-                size={18}
-                color={userVote === -1 ? colors.destructive : colors.mutedForeground}
-              />
+            <TouchableOpacity style={styles.voteBtn} onPress={() => handleVote(-1)} activeOpacity={0.7}>
+              <Feather name="chevron-down" size={18} color={userVote === -1 ? colors.destructive : colors.mutedForeground} />
             </TouchableOpacity>
           </Animated.View>
 
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
           {/* Comments */}
-          <TouchableOpacity
-            style={styles.action}
-            onPress={() => setShowComments(true)}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity style={styles.action} onPress={() => setShowComments(true)} activeOpacity={0.7}>
             <Feather name="message-circle" size={14} color={colors.mutedForeground} />
             <Text style={[styles.actionText, { color: colors.mutedForeground }]}>
               {commentCount !== null ? commentCount : "Reply"}
             </Text>
           </TouchableOpacity>
 
-          {/* Share */}
-          <TouchableOpacity style={styles.action} activeOpacity={0.7}>
-            <Feather name="share-2" size={14} color={colors.mutedForeground} />
-          </TouchableOpacity>
+          {/* Report (only for other people's posts) */}
+          {canReport && (
+            <TouchableOpacity style={styles.action} onPress={() => setShowReport(true)} activeOpacity={0.7}>
+              <Feather name="flag" size={14} color={colors.mutedForeground} />
+            </TouchableOpacity>
+          )}
         </View>
       </Card>
 
@@ -284,6 +318,12 @@ export function PostCard({ post }: PostCardProps) {
         visible={showComments}
         onClose={() => setShowComments(false)}
         onCommentCountChange={setCommentCount}
+      />
+
+      <ReportModal
+        visible={showReport}
+        onClose={() => setShowReport(false)}
+        postId={post.id}
       />
     </>
   );
@@ -299,6 +339,7 @@ const styles = StyleSheet.create({
   authorRow: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   authorName: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
   time: { fontSize: 12, fontFamily: "Inter_400Regular", marginTop: 1 },
+  headerAction: { width: 30, height: 30, borderRadius: 8, alignItems: "center", justifyContent: "center" },
   title: { fontSize: 15, fontFamily: "Inter_600SemiBold", lineHeight: 22 },
   content: { fontSize: 14, fontFamily: "Inter_400Regular", lineHeight: 22 },
   footer: { flexDirection: "row", gap: 8, paddingTop: 10, borderTopWidth: 1, alignItems: "center" },

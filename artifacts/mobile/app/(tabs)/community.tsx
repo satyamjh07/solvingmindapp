@@ -531,6 +531,10 @@ export default function CommunityScreen() {
     setPosts((prev) => [post, ...prev]);
   };
 
+  const handleDeletePost = (id: string) => {
+    setPosts((prev) => prev.filter((p) => p.id !== id));
+  };
+
   const topInset = Platform.OS === "web" ? 67 : insets.top;
   const bottomInset = Platform.OS === "web" ? 34 : insets.bottom;
 
@@ -613,7 +617,7 @@ export default function CommunityScreen() {
           showsVerticalScrollIndicator={false}
           onRefresh={onRefresh}
           refreshing={refreshing}
-          renderItem={({ item }) => <PostCard post={item} onLike={handleLike} />}
+          renderItem={({ item }) => <PostCard post={item} onLike={handleLike} onDelete={handleDeletePost} />}
         />
       )}
 
