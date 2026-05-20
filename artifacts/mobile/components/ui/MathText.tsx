@@ -27,13 +27,15 @@ function buildHtml(text: string, color: string, fontSize: number): string {
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\\\(',right:'\\\\)',display:false},{left:'\\\\[',right:'\\\\]',display:true}],throwOnError:false});
-  setTimeout(function(){window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({height:document.documentElement.scrollHeight}));},300);
+  function sendHeight(){var h=document.body.scrollHeight||document.body.offsetHeight;window.ReactNativeWebView&&window.ReactNativeWebView.postMessage(JSON.stringify({height:h}));}
+  setTimeout(sendHeight,200);setTimeout(sendHeight,600);
 "></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:transparent;font-size:${fontSize}px;color:${color};font-family:-apple-system,system-ui,sans-serif;line-height:1.6;word-wrap:break-word;overflow-wrap:break-word}
+  html{height:auto}
+  body{background:transparent;font-size:${fontSize}px;color:${color};font-family:-apple-system,system-ui,sans-serif;line-height:1.5;word-wrap:break-word;overflow-wrap:break-word;padding:2px 0}
   .katex{font-size:1em}
-  .katex-display{margin:6px 0;overflow-x:auto;overflow-y:hidden}
+  .katex-display{margin:4px 0;overflow-x:auto;overflow-y:hidden}
 </style>
 </head>
 <body>${escaped}</body>
@@ -41,7 +43,7 @@ function buildHtml(text: string, color: string, fontSize: number): string {
 }
 
 export function MathText({ text, color = "#fff", fontSize = 15, fontFamily }: MathTextProps) {
-  const [webHeight, setWebHeight] = useState(fontSize * 2.4);
+  const [webHeight, setWebHeight] = useState(fontSize * 1.8);
   const needsMath = useMemo(() => hasMath(text), [text]);
   const html = useMemo(
     () => (needsMath ? buildHtml(text, color, fontSize) : ""),
@@ -57,7 +59,7 @@ export function MathText({ text, color = "#fff", fontSize = 15, fontFamily }: Ma
   }
 
   return (
-    <View style={{ height: Math.max(webHeight, fontSize * 2.8), width: "100%" }}>
+    <View style={{ height: Math.max(webHeight, fontSize * 2.2), width: "100%" }}>
       <WebView
         source={{ html }}
         style={styles.webview}
@@ -67,7 +69,7 @@ export function MathText({ text, color = "#fff", fontSize = 15, fontFamily }: Ma
         onMessage={(e) => {
           try {
             const { height } = JSON.parse(e.nativeEvent.data);
-            if (height > 0) setWebHeight(height + 12);
+            if (height > 0) setWebHeight(height + 6);
           } catch {}
         }}
         javaScriptEnabled

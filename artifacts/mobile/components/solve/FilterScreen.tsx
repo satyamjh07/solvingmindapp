@@ -314,7 +314,7 @@ export function FilterScreen({ exam, onBack, onStartSolving }: Props) {
       </ScrollView>
 
       {/* Bottom bar */}
-      <View style={[styles.bottomBar, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: bottomInset + 8 }]}>
+      <View style={[styles.bottomBar, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: bottomInset + 66 }]}>
         <View style={styles.bottomNav}>
           <TouchableOpacity onPress={() => scrollTo("subject")} style={styles.bottomNavItem}>
             <Text style={[styles.bottomNavText, { color: colors.mutedForeground }]}>SUBJECT</Text>

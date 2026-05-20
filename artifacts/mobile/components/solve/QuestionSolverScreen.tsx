@@ -507,7 +507,7 @@ export function QuestionSolverScreen({ filters, exam, onBack }: Props) {
       </ScrollView>
 
       {/* Bottom action bar */}
-      <View style={[styles.actionBar, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: bottomInset + 8 }]}>
+      <View style={[styles.actionBar, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: bottomInset + 66 }]}>
         <TouchableOpacity
           onPress={handleSkip}
           activeOpacity={0.8}

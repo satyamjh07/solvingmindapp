@@ -67,15 +67,15 @@ export function OptionButton({
 const styles = StyleSheet.create({
   option: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    padding: 14,
+    alignItems: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderWidth: 1.5,
-    gap: 12,
+    gap: 10,
   },
   label: {
     fontSize: 14,
     fontFamily: "Inter_700Bold",
-    minWidth: 20,
-    paddingTop: 2,
+    minWidth: 18,
   },
 });
