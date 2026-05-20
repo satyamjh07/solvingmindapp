@@ -74,7 +74,12 @@ function OptionPicker<T extends string>({
 export default function OnboardingScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { user, refreshProfile } = useAuth();
+  const { user, refreshProfile, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.replace("/auth/login");
+  };
 
   const [name, setName] = useState("");
   const [classOption, setClassOption] = useState<ClassOption | "">("");
@@ -249,6 +254,13 @@ export default function OnboardingScreen() {
           <Text style={[ob.footerNote, { color: colors.mutedForeground }]}>
             You can update these details later from your Profile settings
           </Text>
+
+          <TouchableOpacity onPress={handleSignOut} activeOpacity={0.7} style={ob.signOutBtn}>
+            <Feather name="log-out" size={14} color={colors.mutedForeground} />
+            <Text style={[ob.signOutTxt, { color: colors.mutedForeground }]}>
+              Sign out & use a different account
+            </Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -275,4 +287,6 @@ const ob = StyleSheet.create({
   submitBtn: { height: 56, borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
   submitTxt: { fontSize: 16, fontFamily: "Inter_700Bold" },
   footerNote: { fontSize: 12, fontFamily: "Inter_400Regular", textAlign: "center", lineHeight: 18 },
+  signOutBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingVertical: 12 },
+  signOutTxt: { fontSize: 13, fontFamily: "Inter_400Regular" },
 });
