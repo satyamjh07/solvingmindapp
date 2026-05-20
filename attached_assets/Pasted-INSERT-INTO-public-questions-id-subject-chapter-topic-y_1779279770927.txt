@@ -1,0 +1,104 @@
+INSERT INTO "public"."questions" ("id", "subject", "chapter", "topic", "year", "shift", "exam_type", "difficulty", "type", "question_text", "question_image_url", "options", "correct_answer", "explanation", "explanation_image_url", "tags", "booklet_id", "created_by", "created_at", "updated_at") VALUES ('900ec310-5505-4f1e-8a77-297daf1bf58e', 'physics', 'Alternating Current', 'Quality and Power Factor', 2026, '24 January Shift 1', 'pyq', 'medium', 'mcq', 'For the series $LCR$ circuit connected with $220\textbf{ V}$, $50\textbf{ Hz}$ a.c source as shown in the figure, the power factor is $\frac{\alpha}{10}$. The value of $\alpha$ is ____.', 'https://www.sarthaks.com/?qa=blob&qa_blobid=3944927720082644971', '[{"text": "10"}, {"text": "4"}, {"text": "6"}, {"text": "8"}]', '2', '\textbf{1. Determining the Net Circuit Reactance ($X$):}
+From the components shown in the circuit diagram, the capacitive reactance is $X_C = 150\textbf{ }\Omega$ and the inductive reactance is $X_L = 70\textbf{ }\Omega$. The total net reactance is:
+$$X = X_C - X_L = 150 - 70 = 80\textbf{ }\Omega$$
+
+\textbf{2. Calculating the Circuit Impedance ($Z$):}
+Given the resistance component value $R = 60\textbf{ }\Omega$, the net impedance for this series configuration is evaluated as:
+$$Z = \sqrt{R^2 + X^2}$$
+$$Z = \sqrt{60^2 + 80^2} = \sqrt{3600 + 6400} = \sqrt{10000} = 100\textbf{ }\Omega$$
+
+\textbf{3. Finding the Power Factor:}
+The power factor of an alternating current circuit corresponds directly to the ratio of resistance to total impedance:
+$$\cos\phi = \frac{R}{Z} = \frac{60}{100} = 0.6$$
+
+\textbf{4. Solving for the Parameter $\alpha$:}
+The power factor is designated in the problem statement as $\frac{\alpha}{10}$. Equating both expressions:
+$$\frac{\alpha}{10} = 0.6 \implies \alpha = 6$$
+
+Hence, the correct value for $\alpha$ matches option index 2.', null, ARRAY['LCR Series Circuit','Power Factor','Impedance'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 18:49:29.654998+00', '2026-05-19 18:49:29.654998+00'), ('6ba59007-7cbb-442e-88f9-2a26681a4da1', 'physics', 'Alternating Current', 'Quality and Power Factor', 2026, '06 April Shift 1', 'pyq', 'medium', 'mcq', 'A LCR series circuit driven with $E_{\textbf{rms}} = 90\textbf{ V}$ at frequency $f_d = 30\textbf{ Hz}$ has resistance $R = 80\textbf{ }\Omega$, an inductance with inductive reactance $X_L = 20.0\textbf{ }\Omega$ and capacitance with capacitive reactance $X_C = 80.0\textbf{ }\Omega$. The power factor of the circuit is _______.', null, '[{"text": "0.8"}, {"text": "0.64"}, {"text": "0.9"}, {"text": "0.5"}]', '0', '\textbf{1. Concept of Circuit Impedance:}
+In a series LCR alternating current circuit, the total effective opposition to the flow of current is called impedance ($Z$). It combines the ohmic resistance ($R$), inductive reactance ($X_L$), and capacitive reactance ($X_C$) vectorially:
+$$Z = \sqrt{R^2 + (X_C - X_L)^2}$$
+
+\textbf{2. Calculation of Impedance:}
+Given values from the problem:
+* Resistance, $R = 80\textbf{ }\Omega$
+* Inductive Reactance, $X_L = 20.0\textbf{ }\Omega$
+* Capacitive Reactance, $X_C = 80.0\textbf{ }\Omega$
+
+Substituting these values into our equation:
+$$Z = \sqrt{80^2 + (80 - 20)^2}$$
+$$Z = \sqrt{80^2 + 60^2}$$
+$$Z = \sqrt{6400 + 3600} = \sqrt{10000} = 100\textbf{ }\Omega$$
+
+\textbf{3. Determining the Power Factor:}
+The power factor of an AC circuit is defined as the cosine of the phase angle ($\phi$) between the voltage and current vectors, which corresponds to the ratio of resistance to total impedance:
+$$\cos\phi = \frac{R}{Z}$$
+
+Using the calculated value of impedance:
+$$\cos\phi = \frac{80}{100} = 0.8$$
+
+Thus, the power factor of the LCR series circuit is $0.8$, matching option index 0.', null, ARRAY['LCR Series Circuit','Impedance','Power Factor'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 18:44:00.687768+00', '2026-05-19 18:44:00.687768+00'), ('ec3d1a99-7753-4e7e-b277-f6726460844f', 'physics', 'Alternating Current', 'LC Oscillations', 2026, '21 January Shift 2', 'pyq', 'medium', 'mcq', 'A capacitor $C$ is first charged fully with potential difference of $V_0$ and disconnected from the battery. The charged capacitor is connected across an inductor having inductance $L$. In $t\textbf{ s}$, $25\%$ of the initial energy in the capacitor is transferred to the inductor. The value of $t$ is ____ $\textbf{s}$.', null, '[{"text": "\\\\frac{\\\\pi\\\\sqrt{LC}}{3}"}, {"text": "\\\\frac{\\\\pi\\\\sqrt{LC}}{6}"}, {"text": "\\\\frac{\\\\pi\\\\sqrt{LC}}{2}"}, {"text": "\\\\pi\\\\sqrt{LC}"}]', '2', '\textbf{1. Energy Distribution in LC Circuit:}
+Let the initial energy fully stored inside the electric field of the capacitor be $E_0$:
+$$E_0 = \frac{1}{2}CV_0^2$$
+
+According to the problem statement, $25\%$ of this initial energy is transferred over to the magnetic field of the inductor at time $t$. By conservation of energy, the remaining energy left inside the capacitor ($E_C$) at that exact instant is:
+$$E_C = 100\% - 25\% = 75\% \text{ of } E_0 = 0.75E_0$$
+
+\textbf{2. Time-Dependence of Capacitor Energy:}
+In an ideal LC harmonic oscillation loop, the instantaneous charge configuration on a capacitor plates relaxes sinusoidally, meaning the energy tracking follows a cosine-squared relation:
+$$E_C(t) = E_0\cos^2(\omega t)$$
+
+Equating this to our derived energy fraction:
+$$E_0\cos^2(\omega t) = 0.75E_0 \implies \cos^2(\omega t) = \frac{3}{4}$$
+
+Taking the principal square root on both sides:
+$$\cos(\omega t) = \frac{\sqrt{3}}{2}$$
+
+\textbf{3. Solving for Time ($t$):}
+The lowest positive angle corresponding to this value is:
+$$\omega t = \frac{\pi}{6}$$
+
+The natural angular oscillation frequency ($\omega$) for an un-damped LC circuit tank is defined by $\omega = \frac{1}{\sqrt{LC}}$. Substituting this expression into our relation yields:
+$$\frac{t}{\sqrt{LC}} = \frac{\pi}{6} \implies t = \frac{\pi\sqrt{LC}}{6}\textbf{ s}$$
+
+Thus, the exact time duration corresponds to option index 2.', null, ARRAY['LC Oscillations','Energy Conservation','Capacitor Energy'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 18:50:56.982499+00', '2026-05-19 18:50:56.982499+00'), ('11b212a7-18a4-41d8-9c02-99bf59360496', 'physics', 'Alternating Current', 'AC Circuits', 2026, '02 April Shift 2', 'pyq', 'medium', 'mcq', 'The figure given below shows an $LCR$ series circuit with two switches $S_1$ and $S_2$. When switch $S_1$ is closed keeping $S_2$ open, the phase difference $(\phi)$ between the current and source voltage is $30^\circ$ and phase difference is $60^\circ$ when $S_2$ is closed keeping $S_1$ open. The value of $\left(3L_1 - L_2\right)$ is _______ $\textbf{H}$.', 'https://www.sarthaks.com/?qa=blob&qa_blobid=1767733770914935031', '[{"text": "\\\\frac{9}{2}"}, {"text": "\\\\frac{2}{9}"}, {"text": "\\\\frac{1}{3}"}, {"text": "3"}]', '1', '\textbf{1. Analyzing the Source Parameters:}
+From the standard alternating voltage equation provided in the schematic diagram, $v = V_0\sin(300t)$, we can identify the supply''s angular driving frequency:
+$$\omega = 300\textbf{ rad/s}$$
+
+Given capacitance parameter:
+$$C = 100\textbf{ }\mu\textbf{F} = 10^{-4}\textbf{ F}$$
+
+\textbf{2. Circuit Behavior in Case 1 ($S_1$ Closed, $S_2$ Open):}
+When switch $S_1$ is closed while $S_2$ remains open, the second inductor ($L_2$) is completely bypassed (short-circuited). The active elements left in series are $R$, $C$, and $L_1$. The phase relation equation is:
+$$\tan(30^\circ) = \frac{X_{L1} - X_C}{R} = \frac{\omega L_1 - X_C}{R}$$
+$$\frac{1}{\sqrt{3}} = \frac{\omega L_1 - X_C}{R} \implies R = \sqrt{3}(\omega L_1 - X_C) \quad \textbf{--- (Equation 1)}$$
+
+\textbf{3. Circuit Behavior in Case 2 ($S_2$ Closed, $S_1$ Open):}
+When switch $S_2$ is closed while $S_1$ remains open, the first inductor ($L_1$) gets short-circuited instead. The active configuration now includes $R$, $C$, and $L_2$. The corresponding phase formula yields:
+$$\tan(60^\circ) = \frac{X_{L2} - X_C}{R} = \frac{\omega L_2 - X_C}{R}$$
+$$\sqrt{3} = \frac{\omega L_2 - X_C}{R} \implies \omega L_2 - X_C = R\sqrt{3} \quad \textbf{--- (Equation 2)}$$
+
+\textbf{4. Combining Equations and Formulating the Target Expression:}
+Substituting the value of $R$ from Equation 1 into Equation 2:
+$$\omega L_2 - X_C = \left[\sqrt{3}(\omega L_1 - X_C)\right] \cdot \sqrt{3}$$
+$$\omega L_2 - X_C = 3(\omega L_1 - X_C)$$
+$$\omega L_2 - X_C = 3\omega L_1 - 3X_C$$
+
+Rearranging the terms to isolate the reactances on one side:
+$$3X_C - X_C = 3\omega L_1 - \omega L_2$$
+$$2X_C = \omega(3L_1 - L_2)$$
+
+Isolating our required value $\left(3L_1 - L_2\right)$:
+$$3L_1 - L_2 = \frac{2X_C}{\omega}$$
+
+Since capacitive reactance is defined as $X_C = \frac{1}{\omega C}$:
+$$3L_1 - L_2 = \frac{2}{\omega^2 C}$$
+
+\textbf{5. Substituting Numerical Values:}
+Calculate the denominator term $\omega^2 C$:
+$$\omega^2 C = (300)^2 \times 10^{-4} = 90000 \times 10^{-4} = 9$$
+
+Substituting back into our main relation:
+$$3L_1 - L_2 = \frac{2}{9}\textbf{ H}$$
+
+Thus, the exact value matching option index 1 is $\frac{2}{9}$.', 'https://www.sarthaks.com/?qa=blob&qa_blobid=5030149138363338471', ARRAY['Switching Circuit','Phase Difference','Inductor Network'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 18:47:50.275647+00', '2026-05-19 18:47:50.275647+00');
