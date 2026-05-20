@@ -24,6 +24,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { useAuth } from "@/contexts/AuthContext";
+import { type ThemePreference, useTheme } from "@/contexts/ThemeContext";
 import { useColors } from "@/hooks/useColors";
 
 const CLOUD_NAME = process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
@@ -243,6 +244,7 @@ export default function SettingsScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { profile, user, signOut, updateProfile } = useAuth();
+  const { preference: themePref, setPreference: setThemePref, resolvedTheme } = useTheme();
   const [signingOut, setSigningOut] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const avatarScale = useRef(new Animated.Value(1)).current;
@@ -463,6 +465,52 @@ export default function SettingsScreen() {
           </Card>
         </View>
 
+        {/* Appearance */}
+        <View>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Appearance</Text>
+          <Card padding={16} style={{ gap: 10 }}>
+            <View style={th.row}>
+              <View style={[th.iconBox, { backgroundColor: colors.primary + "22" }]}>
+                <Feather name="sun" size={15} color={colors.primary} />
+              </View>
+              <Text style={[th.label, { color: colors.foreground }]}>Theme</Text>
+            </View>
+            <View style={[th.segmented, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+              {(["system", "dark", "light"] as ThemePreference[]).map((opt) => {
+                const active = themePref === opt;
+                const icons: Record<ThemePreference, keyof typeof Feather.glyphMap> = {
+                  system: "monitor",
+                  dark: "moon",
+                  light: "sun",
+                };
+                return (
+                  <TouchableOpacity
+                    key={opt}
+                    onPress={() => setThemePref(opt)}
+                    activeOpacity={0.7}
+                    style={[
+                      th.seg,
+                      active && { backgroundColor: colors.primary, borderRadius: 9 },
+                    ]}
+                  >
+                    <Feather
+                      name={icons[opt]}
+                      size={13}
+                      color={active ? "#fff" : colors.mutedForeground}
+                    />
+                    <Text style={[th.segTxt, { color: active ? "#fff" : colors.mutedForeground }]}>
+                      {opt.charAt(0).toUpperCase() + opt.slice(1)}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={[th.hint, { color: colors.mutedForeground }]}>
+              Active: {resolvedTheme === "dark" ? "🌙 Dark" : "☀️ Light"} mode
+            </Text>
+          </Card>
+        </View>
+
         {/* App info */}
         <View>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>App</Text>
@@ -532,6 +580,16 @@ export default function SettingsScreen() {
     </KeyboardAvoidingView>
   );
 }
+
+const th = StyleSheet.create({
+  row: { flexDirection: "row", alignItems: "center", gap: 10 },
+  iconBox: { width: 34, height: 34, borderRadius: 9, alignItems: "center", justifyContent: "center" },
+  label: { fontSize: 14, fontFamily: "Inter_500Medium" },
+  segmented: { flexDirection: "row", borderRadius: 11, borderWidth: StyleSheet.hairlineWidth, padding: 3, gap: 2 },
+  seg: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingVertical: 8 },
+  segTxt: { fontSize: 12, fontFamily: "Inter_600SemiBold" },
+  hint: { fontSize: 11, fontFamily: "Inter_400Regular", textAlign: "center" },
+});
 
 const styles = StyleSheet.create({
   pageTitle: { fontSize: 26, fontFamily: "Inter_700Bold" },
