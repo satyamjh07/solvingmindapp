@@ -1,0 +1,83 @@
+INSERT INTO "public"."questions" ("id", "subject", "chapter", "topic", "year", "shift", "exam_type", "difficulty", "type", "question_text", "question_image_url", "options", "correct_answer", "explanation", "explanation_image_url", "tags", "booklet_id", "created_by", "created_at", "updated_at") VALUES ('27128220-e4fb-49d4-bda1-a898b6c04751', 'physics', 'Alternating Current', 'AC Circuits', 2026, '28 January Shift 1', 'pyq', 'medium', 'mcq', 'The electric current in the circuit is given as $i = i_o(t/T)$. The r.m.s current for the period $t = 0$ to $t = T$ is ____.', null, '[{"text": "i_o"}, {"text": "\\\\frac{i_o}{\\\\sqrt{6}}"}, {"text": "\\\\frac{i_o}{\\\\sqrt{3}}"}, {"text": "\\\\frac{i_o}{\\\\sqrt{2}}"}]', '2', '\textbf{1. Definition of Root-Mean-Square (RMS) Current:}
+The root-mean-square value of a time-varying current over a specific time interval from $t = 0$ to $t = T$ is given by taking the square root of the mean of the squared current:
+$$I_{\textbf{rms}} = \sqrt{\frac{1}{T} \int_{0}^{T} i^2 \, dt}$$
+
+\textbf{2. Substituting the Given Current Function:}
+The current varies with time as:
+$$i = i_o\left(\frac{t}{T}\right)$$
+
+Squaring this expression yields:
+$$i^2 = i_o^2 \frac{t^2}{T^2}$$
+
+Substitute this into our primary integral expression:
+$$I_{\textbf{rms}} = \sqrt{\frac{1}{T} \int_{0}^{T} i_o^2 \frac{t^2}{T^2} \, dt}$$
+
+Factor out the constant terms ($i_o^2$ and $T^2$) outside the integral context:
+$$I_{\textbf{rms}} = \sqrt{\frac{i_o^2}{T^3} \int_{0}^{T} t^2 \, dt}$$
+
+\textbf{3. Integrating and Solving:}
+Evaluating the definitive integral of $t^2$ over the limits:
+$$\int_{0}^{T} t^2 \, dt = \left[ \frac{t^3}{3} \right]_{0}^{T} = \frac{T^3}{3}$$
+
+Now, substitute this evaluated integral back into the expression:
+$$I_{\textbf{rms}} = \sqrt{\frac{i_o^2}{T^3} \cdot \frac{T^3}{3}} = \sqrt{\frac{i_o^2}{3}} = \frac{i_o}{\sqrt{3}}$$
+
+Thus, the RMS current for the specified period is $\frac{i_o}{\sqrt{3}}$, which corresponds to option index 2.', null, ARRAY['RMS Current','Integration','Alternating Current'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 18:49:29.654998+00', '2026-05-19 18:49:29.654998+00'), ('b4d33b5f-453a-488f-8e94-ce47ad0ef121', 'mathematics', 'Basic Maths', 'Logarithms', 2025, '08 April Shift 2', 'pyq', 'hard', 'integer', 'The sum of squares of all the real solutions of the equation $\log_{(x+1)}(2x^2 + 5x + 3) = 4 - \log_{(2x+3)}(x^2 + 2x + 1)$ is equal to ________.', null, null, '2', '\textbf{1. Domain Analysis:} \
+For the logarithms to be defined, we must satisfy the following conditions: \
+(i) Base of the first logarithm: $x + 1 > 0 \implies x > -1$ and $x + 1 \neq 1 \implies x \neq 0$. \
+(ii) Base of the second logarithm: $2x + 3 > 0 \implies x > -\frac{3}{2}$ and $2x + 3 \neq 1 \implies x \neq -1$. \
+(iii) Arguments must be positive: $2x^2 + 5x + 3 > 0$ and $x^2 + 2x + 1 > 0$. \
+Taking the intersection of all conditions, the valid domain is: \
+$x \in (-1, 0) \cup (0, \infty)$ \
+
+\textbf{2. Algebraic Simplification:} \
+Factorizing the arguments of the logarithms: \
+$2x^2 + 5x + 3 = (2x + 3)(x + 1)$ \
+$x^2 + 2x + 1 = (x + 1)^2$ \
+Substitute these into the given equation: \
+$\log_{(x+1)}((2x + 3)(x + 1)) = 4 - \log_{(2x+3)}((x + 1)^2)$ \\
+
+Using the properties of logarithms ($\log_b(mn) = \log_b m + \log_b n$ and $\log_b m^k = k\log_b m$): \
+$\log_{(x+1)}(2x + 3) + \log_{(x+1)}(x + 1) = 4 - 2\log_{(2x+3)}(x + 1)$ \\
+$\log_{(x+1)}(2x + 3) + 1 = 4 - \frac{2}{\log_{(x+1)}(2x + 3)}$ \\\\
+
+\textbf{3. Solving the Quadratic Equation:} \\
+Let $t = \log_{(x+1)}(2x + 3)$. The equation reduces to: \\
+$t + 1 = 4 - \frac{2}{t}$ \\
+$t - 3 + \frac{2}{t} = 0$ \\
+$t^2 - 3t + 2 = 0$ \\
+$(t - 1)(t - 2) = 0 \implies t = 1 \text{ or } t = 2$ \\\\
+
+\textbf{4. Case Evaluation:} \\
+\textbf{Case 1:} $t = 1$ \\
+$\log_{(x+1)}(2x + 3) = 1 \implies 2x + 3 = x + 1 \implies x = -2$ \\
+This value is \textbf{rejected} because $x = -2$ does not lie in the domain $x > -1$. \\\\
+\textbf{Case 2:} $t = 2$ \\
+$\log_{(x+1)}(2x + 3) = 2 \implies 2x + 3 = (x + 1)^2$ \\
+$2x + 3 = x^2 + 2x + 1 \implies x^2 = 2 \implies x = \pm\sqrt{2}$ \\
+Since $x > -1$, $x = -\sqrt{2} \approx -1.414$ is \textbf{rejected}. \\
+The only valid real solution is $x = \sqrt{2}$. \\\\
+
+\textbf{5. Final Calculation:} \\
+The sum of squares of all real solutions is: \\
+$(\sqrt{2})^2 = 2$ \\
+\textbf{Correct Answer: 2}', null, ARRAY[], null, null, '2026-05-16 15:36:40.525392+00', '2026-05-16 15:36:40.525392+00'), ('79d30473-6ecb-4e98-80dd-84ed53517359', 'physics', 'Electrostatics', 'Electric Field and Electric Field Lines', 2026, '06 April Shift 2', 'pyq', 'easy', 'mcq', 'The electric potential as a function of $x, y$ is given by $V = 5(x^2 - y^2)$ V. The electric field at a point $(2, 3)$ m is __________ V/m.', null, '[{"text": "$(-20\\\\hat{i} + 30\\\\hat{j})$"}, {"text": "$(20\\\\hat{i} - 30\\\\hat{j})$"}, {"text": "$(20\\\\hat{i} + 45\\\\hat{j})$"}, {"text": "$(-4\\\\hat{i} + 6\\\\hat{j})$"}]', '0', '1. $\vec{E} = -\nabla V = -(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j})$
+2. $\frac{\partial V}{\partial x} = 10x, \frac{\partial V}{\partial y} = -10y$
+3. $\vec{E} = -10x\hat{i} + 10y\hat{j}$
+4. At $(2, 3)$: $\vec{E} = -20\hat{i} + 30\hat{j} \text{ V/m}$', null, ARRAY['Potential Gradient','Electric Field'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 15:40:16.635521+00', '2026-05-19 15:40:16.635521+00'), ('1a57c9c0-6a2e-49ca-a040-4938489e43b8', 'physics', 'Electrostatics', 'Electric Dipole', 2026, '02 April Shift 1', 'pyq', 'medium', 'mcq', 'Two short electric dipoles A and B having dipole moment $p_1$ and $p_2$ respectively are placed with their axis mutually perpendicular. The resultant electric field at a point $x$ is making an angle of $60^\circ$ with the line joining points $O$ and $x$. The ratio of the dipole moments $p_2/p_1$ is _______.', 'https://www.sarthaks.com/?qa=blob&qa_blobid=3051444852757896264', '[{"text": "$\\\\frac{\\\\sqrt{3}}{2}$"}, {"text": "$2\\\\sqrt{3}$"}, {"text": "$\\\\frac{1}{\\\\sqrt{3}}$"}, {"text": "$\\\\sqrt{3}$"}]', '1', '\textbf{1. Analysis of Field from Dipole A:}
+Point $x$ lies on the **axial line** of dipole A at a distance $r$. The electric field ($E_A$) is directed along the axis:
+$$E_A = \frac{1}{4\pi\epsilon_0} \frac{2p_1}{r^3}$$
+
+\textbf{2. Analysis of Field from Dipole B:}
+Point $x$ lies on the **equatorial line** of dipole B. The electric field ($E_B$) is directed opposite to the dipole moment $p_2$ (which is vertical in this configuration):
+$$E_B = \frac{1}{4\pi\epsilon_0} \frac{p_2}{r^3}$$
+
+\textbf{3. Vector Direction:}
+The resultant field $\vec{E}_{net}$ makes an angle $\theta = 60^\circ$ with the line $Ox$. Here, $E_A$ is the horizontal component and $E_B$ is the vertical component.
+$$\tan \theta = \frac{E_{perpendicular}}{E_{parallel}} = \frac{E_B}{E_A}$$
+
+\textbf{4. Solving for the Ratio:}
+$$\tan 60^\circ = \frac{\frac{kp_2}{r^3}}{\frac{2kp_1}{r^3}}$$
+$$\sqrt{3} = \frac{p_2}{2p_1}$$
+$$\frac{p_2}{p_1} = 2\sqrt{3}$$
+', 'https://www.sarthaks.com/?qa=blob&qa_blobid=2076373484569608444', ARRAY['Dipole Field','Vector Components'], null, '1e53eafb-ed1e-4d56-b385-30013e3fe584', '2026-05-19 15:53:04.580761+00', '2026-05-19 17:47:53.195067+00');

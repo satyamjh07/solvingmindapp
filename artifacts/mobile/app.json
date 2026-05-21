@@ -17,7 +17,8 @@
       "supportsTablet": false
     },
     "android": {
-      "backgroundColor": "#0A0A0F"
+      "backgroundColor": "#0A0A0F",
+      "package": "com.satyamjh07.mobile"
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -42,6 +43,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e0c86f51-0af6-4b5a-845c-c53db2fae831"
+      }
     }
   }
 }

@@ -148,7 +148,24 @@ export function PostCard({ post, onDelete }: PostCardProps) {
   const downAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !user?.id) return;
+    if (!isSupabaseConfigured) return;
+    // Fetch true vote sum from votes table (fixes stale score column)
+    supabase
+      .from("votes")
+      .select("value")
+      .eq("post_id", post.id)
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          const sum = data.reduce((acc: number, v: any) => acc + (v.value ?? 0), 0);
+          setVoteScore(sum);
+        }
+      });
+    supabase
+      .from("comments")
+      .select("id", { count: "exact", head: true })
+      .eq("post_id", post.id)
+      .then(({ count }) => setCommentCount(count ?? 0));
+    if (!user?.id) return;
     supabase
       .from("votes")
       .select("value")
@@ -158,11 +175,6 @@ export function PostCard({ post, onDelete }: PostCardProps) {
       .then(({ data }) => {
         if (data) setUserVote(data.value as 1 | -1);
       });
-    supabase
-      .from("comments")
-      .select("id", { count: "exact", head: true })
-      .eq("post_id", post.id)
-      .then(({ count }) => setCommentCount(count ?? 0));
   }, [post.id, user?.id]);
 
   const animateBounce = (anim: Animated.Value) => {

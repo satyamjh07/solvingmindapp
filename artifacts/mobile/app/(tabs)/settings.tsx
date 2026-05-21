@@ -511,6 +511,57 @@ export default function SettingsScreen() {
           </Card>
         </View>
 
+        {/* Staff Tools — admin / mod only */}
+        {(profile?.role === "admin" || profile?.role === "mod") && (
+          <View>
+            <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Staff Tools</Text>
+            <Card padding={0} style={styles.listCard}>
+              {profile?.role === "admin" && (
+                <TouchableOpacity
+                  onPress={() => router.push("/admin")}
+                  activeOpacity={0.7}
+                  style={[styles.listRow, { borderBottomColor: colors.border, borderBottomWidth: profile?.role === "admin" ? StyleSheet.hairlineWidth : 0 }]}
+                >
+                  <View style={[styles.listIcon, { backgroundColor: colors.primary + "22" }]}>
+                    <Feather name="shield" size={15} color={colors.primary} />
+                  </View>
+                  <Text style={[styles.listLabel, { color: colors.foreground }]}>Admin Panel</Text>
+                  <Feather name="chevron-right" size={15} color={colors.mutedForeground} />
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity
+                onPress={() => router.push("/mod")}
+                activeOpacity={0.7}
+                style={[styles.listRow, { borderBottomWidth: 0 }]}
+              >
+                <View style={[styles.listIcon, { backgroundColor: colors.accent + "22" }]}>
+                  <Feather name="eye" size={15} color={colors.accent} />
+                </View>
+                <Text style={[styles.listLabel, { color: colors.foreground }]}>Mod Panel</Text>
+                <Feather name="chevron-right" size={15} color={colors.mutedForeground} />
+              </TouchableOpacity>
+            </Card>
+          </View>
+        )}
+
+        {/* Support */}
+        <View>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Support</Text>
+          <Card padding={0} style={styles.listCard}>
+            <TouchableOpacity
+              onPress={() => router.push("/support")}
+              activeOpacity={0.7}
+              style={[styles.listRow, { borderBottomWidth: 0 }]}
+            >
+              <View style={[styles.listIcon, { backgroundColor: colors.success + "22" }]}>
+                <Feather name="message-square" size={15} color={colors.success} />
+              </View>
+              <Text style={[styles.listLabel, { color: colors.foreground }]}>Support Tickets</Text>
+              <Feather name="chevron-right" size={15} color={colors.mutedForeground} />
+            </TouchableOpacity>
+          </Card>
+        </View>
+
         {/* App info */}
         <View>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>App</Text>
